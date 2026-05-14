@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Merriweather:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Merriweather', serif;
+  
+  --color-watercolor-soft: #f5ede5;
+  --color-clay: #f19873;
+  --color-sage: #85ad9e;
+  --color-dark: #3b4a47;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, var(--color-watercolor-soft) 0%, #fef9f6 100%);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+p {
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--color-clay);
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-sage);
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-block px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out;
+  font-family: var(--font-body);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-clay-500 to-clay-600 text-white hover:shadow-lg hover:scale-105;
+}
+
+.btn-secondary {
+  @apply bg-white text-clay-600 border-2 border-clay-500 hover:bg-clay-50;
+}
+
+.btn-outline {
+  @apply border-2 border-sage-600 text-sage-600 hover:bg-sage-50;
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden;
+  backdrop-filter: blur(10px);
+}
+
+.card-hover {
+  @apply hover:scale-105 transition-transform duration-300;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Watercolor texture overlay */
+.watercolor-texture {
+  position: relative;
+}
+
+.watercolor-texture::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /></filter><rect width="1000" height="1000" fill="%23faf7f3" filter="url(%23noise)" opacity="0.3"/></svg>');
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* Responsive images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-watercolor-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-clay);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sage);
+}
